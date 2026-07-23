@@ -468,8 +468,9 @@ function renderSidebarNav() {
     { id: 'sec-pipeline', icon: '🗺️', label: '全流程总览', special: true },
     ...STAGES.map(s => ({ id: `sec-${s.id}`, icon: s.icon, label: s.title, num: s.num, color: s.color })),
     { id: 'sec-deploy', icon: '🚀', label: '发布上线', special: true, amber: true }
+  ];
 
-    nav.innerHTML = items.filter(item => item.id !== 'sec-deploy').map(item => {
+  nav.innerHTML = items.filter(item => item.id !== 'sec-deploy').map(item => {
     const numHtml = item.num
       ? `<span class="nav-num">${item.num}</span>`
       : `<span class="nav-num" style="${item.amber ? 'background:rgba(245,158,11,.18);color:#f59e0b' : 'background:rgba(99,102,241,.15);color:#6366f1'}">${item.icon}</span>`;
