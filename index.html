@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知丁 · PRD 项目模版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ======== WELCOME SCREEN ======== -->
+<div id="welcome" class="welcome">
+  <div class="welcome-orbs">
+    <div class="orb" style="--c:#6366f1;--x:15%;--y:25%;--s:500px;--delay:0s"></div>
+    <div class="orb" style="--c:#a855f7;--x:75%;--y:65%;--s:350px;--delay:2s"></div>
+    <div class="orb" style="--c:#ec4899;--x:55%;--y:15%;--s:280px;--delay:4s"></div>
+    <div class="orb" style="--c:#06b6d4;--x:85%;--y:30%;--s:200px;--delay:1s"></div>
+  </div>
+  <div class="welcome-box">
+    <div class="welcome-label">知丁出品 · 菜鸟供应链 PM 专属</div>
+    <h1 class="welcome-h1">PRD 项目模版</h1>
+    <p class="welcome-p">从业务背景到落地实施<br>完整的供应链产品设计方法论</p>
+    <blockquote class="welcome-quote">「好的 PRD 不是写出来的，是问出来的」</blockquote>
+    <button id="enter-btn" class="enter-btn">开始探索 →</button>
+  </div>
+</div>
+
+<!-- ======== SIDEBAR ======== -->
+<nav id="sidebar" class="sidebar">
+  <div class="sidebar-top">
+    <div class="sidebar-brand">
+      <span class="sb-name">知丁</span>
+      <span class="sb-tag">PRD 项目模版</span>
+    </div>
+    <div id="sb-nav" class="sb-nav"></div>
+  </div>
+  <div class="sidebar-bottom">菜鸟供应链 PM 专属</div>
+</nav>
+<button id="sb-toggle" class="sb-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+
+<!-- ======== MAIN ======== -->
+<main id="main" class="main">
+
+  <!-- Hero + Pipeline -->
+  <section id="sec-pipeline" class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">8 个阶段 · 全链路覆盖</div>
+      <h1 class="hero-title">PRD 全流程指南</h1>
+      <p class="hero-desc">覆盖菜鸟 OMS · WMS 产品设计的完整方法论 · 点击阶段节点快速跳转</p>
+    </div>
+    <div id="pipeline" class="pipeline"></div>
+  </section>
+
+  <!-- Dynamic Stage Sections -->
+  <div id="sections"></div>
+
+  <!-- GitHub Deploy Guide -->
+  <section id="sec-deploy" class="section">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">🚀</div>
+      <div>
+        <div class="sec-title">把这个网页发布上线</div>
+        <div class="sec-sub">GitHub Pages 零成本部署 · 全程手把手指引</div>
+      </div>
+    </div>
+    <div id="deploy-content"></div>
+  </section>
+
+</main>
+
+<button id="back-top" class="back-top">↑</button>
+
+<script src="app.js"></script>
+</body>
+</html>
