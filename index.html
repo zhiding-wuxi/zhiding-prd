@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>知丁 · PRD 项目模版</title>
+<title>知丁 · 项目方法论</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -21,10 +21,13 @@
   </div>
   <div class="welcome-box">
     <div class="welcome-label">知丁出品 · 菜鸟供应链 PM 专属</div>
-    <h1 class="welcome-h1">PRD 项目模版</h1>
-    <p class="welcome-p">从业务背景到落地实施<br>完整的供应链产品设计方法论</p>
-    <blockquote class="welcome-quote">「好的 PRD 不是写出来的，是问出来的」</blockquote>
-    <button id="enter-btn" class="enter-btn" onclick="document.getElementById('welcome').classList.add('hidden')">开始探索 →</button>
+    <h1 class="welcome-h1">知丁项目方法论</h1>
+    <p class="welcome-p">从业务洞察到方案落地<br>一套能跑通真实项目的供应链产品方法论</p>
+    <blockquote class="welcome-quote">「项目不是写完 PRD 就结束，而是从背景、方案、评审到落地持续闭环」</blockquote>
+    <div class="welcome-actions">
+      <button id="enter-btn" class="enter-btn" onclick="enterMethodology()">方法论阐述 →</button>
+      <button id="case-entry-btn" class="enter-btn ghost" onclick="enterCases()">案例说明 →</button>
+    </div>
   </div>
 </div>
 
@@ -33,7 +36,7 @@
   <div class="sidebar-top">
     <div class="sidebar-brand">
       <span class="sb-name">知丁</span>
-      <span class="sb-tag">PRD 项目模版</span>
+      <span class="sb-tag">项目方法论</span>
     </div>
     <div id="sb-nav" class="sb-nav"></div>
   </div>
@@ -48,10 +51,24 @@
   <section id="sec-pipeline" class="hero">
     <div class="hero-inner">
       <div class="hero-badge">8 个阶段 · 全链路覆盖</div>
-      <h1 class="hero-title">PRD 全流程指南</h1>
-      <p class="hero-desc">覆盖菜鸟 OMS · WMS 产品设计的完整方法论 · 点击阶段节点快速跳转</p>
+      <h1 class="hero-title">项目落地方法论</h1>
+      <p class="hero-desc">覆盖菜鸟 OMS · WMS 项目从背景洞察、场景拆解、能力对比到方案落地的完整方法论 · 点击阶段节点快速跳转</p>
     </div>
     <div id="pipeline" class="pipeline"></div>
+  </section>
+
+  <!-- Case Study Section -->
+  <section id="sec-cases" class="case-section">
+    <div class="case-hero">
+      <div class="hero-badge">真实项目 · 可拖拽案例卡</div>
+      <h1 class="hero-title">案例说明</h1>
+      <p class="hero-desc">拖拽两张项目卡片感受项目流动，点击卡片查看基于钉钉 PRD 正文提炼的项目背景、价值、需求、方案、风控与落地效果</p>
+    </div>
+    <div id="case-arena" class="case-arena">
+      <div class="case-grid-orbit"></div>
+      <div id="case-cards" class="case-cards"></div>
+    </div>
+    <div id="case-detail" class="case-detail"></div>
   </section>
 
   <!-- Dynamic Stage Sections -->
@@ -61,8 +78,9 @@
 
 </main>
 
+<button id="back-home" class="back-home" onclick="backHome()">⌂ 首页</button>
 <button id="back-top" class="back-top">↑</button>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

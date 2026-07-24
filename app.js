@@ -460,21 +460,65 @@ const DEPLOY_STEPS = [
   }
 ];
 
-/* ============ 3. 渲染函数 ============ */
+/* ============ 3. 案例数据 ============ */
+const CASE_STUDIES = [
+  {
+    id: 'mihoyo',
+    name: '米哈游仓配项目',
+    subtitle: '仓配一体 · 商品资料 · 虚拟出入库 · 库存对账 · 结算闭环',
+    tag: '游戏周边 / 仓配一体化',
+    color: '#8b5cf6',
+    glow: 'rgba(139,92,246,.35)',
+    icon: '🎮',
+    metrics: ['日均纯配单量1W+', '仓配双主体结算', 'T+0库存差异邮件'],
+    summary: '严格按钉钉 PRD 正文整理：米哈游不是单一出库优化，而是从原纯配合作升级为仓配一体项目。方案覆盖奇门出入库履约、商品 IP 与三级类目透传、新品认证数据回写、虚拟出入库自动关单、发货优先级下沉、逻辑仓库存快照对账，以及仓配两套合同主体下的结算字段加工。',
+    sections: [
+      { title: '项目背景', icon: '🌌', text: '<p>米哈游项目原先已中标纯配标的，货主为 2220222369459，日均纯配单量 1W+，并已对接班牛系统及中通、圆通发货链路。后续又中标仓项目，需要全量接入仓配履约，上游推单统一使用仓货主，但仓配在商务上仍区分两套合同和两个主体进行结算。</p><p>因此，这个项目的核心不是单个页面增强，而是把上游 ERP、CNAP、货品、库存、出库、CNI 对账、结算等多个域串成可落地的仓配一体链路。</p>' },
+      { title: '业务价值', icon: '💎', text: '<ul><li>收入侧：在纯配标的基础上新增仓标的，从单一配送升级为仓配一体服务，提升客户合作深度和生命周期价值。</li><li>运营侧：用一个物理仓加多个库存类型映射上游多个逻辑仓，让正品、残次及细分残次类型可以精细化管理。</li><li>履约侧：将商家个性化发货优先级透传到汇单和智能波次，支持急、高、中、低不同时效订单差异化履约。</li><li>协同侧：商品 IP、三级类目、新品认证数据、库存对账结果都能在系统间闭环，减少人工沟通和线下表格。</li></ul>' },
+      { title: '核心需求', icon: '🧩', text: '<ul><li>商品资料：将上游奇门商品接口的 brandName 映射到货品品牌/IP，并在库存查询展示和导出。</li><li>类目拆解：将 categoryName 按间隔符拆成一级、二级、三级货品类别，应用到库存管理查询。</li><li>新品认证：货品新品认证后的长宽高、重量、体积、箱规等数据批量回写商家 ERP。</li><li>虚拟出入库：识别上游出入库单上的 platform_code 标记，由 AP mock 关单，内部库存不变且免计费。</li><li>发货优先级：把 shippingPriority 映射为急、高、中、低，并应用于波次汇总、智能波次、订单生产筛选。</li><li>逻辑仓信息：入库单 warehouseName 透传到备注，便于仓内和商家沟通。</li><li>库存对账：接收上游每日凌晨 2 点库存快照，CNI 清洗后与菜鸟库存比对，每天上午 9 点邮件发送差异。</li><li>结算加工：基于包裹拣选类型、拣选单号、拣选单包裹数等字段加工结算元数据，支撑仓配两主体合同报价。</li></ul>' },
+      { title: '方案设计', icon: '🛠️', text: '<p>整体采用“标准奇门协议 + CNAP 个性化映射 + 各业务域承接”的方案。出入库主链路继续复用 taobao.qimen.entryorder.create、stockout.create、entryorder.confirm、stockout.confirm 等协议，个性化部分通过 CNAP 做字段映射和 mock 关单。</p><p>库存对账上，AP 接收上游多个逻辑仓库存快照，依据仓库对照映射表清洗为菜鸟物理仓和库存类型，再由 CNI 按 SKU 维度对比 OMS 库存量和菜鸟库存数，仅输出有差异的数据并邮件推送。出库侧则把发货优先级与拣选类型字段下沉到汇单、智能波次和包裹信息，支撑现场履约和结算。</p>' },
+      { title: '落地效果', icon: '🚀', text: '<ul><li>仓配一体：从纯配服务扩展到仓内履约、配送、库存对账、结算的完整合作模式。</li><li>库存透明：上游多逻辑仓被统一映射到菜鸟物理仓和库存类型，每日 T+0 输出差异表。</li><li>作业提效：仓库可按 IP、三级类目、发货优先级等维度查询、筛选、导出，减少人工查找。</li><li>财务闭环：包裹侧补齐拣选类型、拣选单号、拣选单包裹数，为仓配分主体计费提供数据基础。</li></ul>' },
+      { title: '方法论启发', icon: '🧠', text: '<p>这个案例体现的是“不要只接需求表面字段，要先识别业务合同、系统边界和数据闭环”。PRD 里每个字段都不是孤立字段，它背后分别对应履约效率、库存可信度、客户体验、财务结算和后续可复制能力。</p>' }
+    ]
+  },
+  {
+    id: 'senma',
+    name: '森马 RFID 项目',
+    subtitle: '入库 · 2C散单复核 · 2B组包复核 · SN流水回告',
+    tag: '服饰全渠道 / RFID SN全流程',
+    color: '#10b981',
+    glow: 'rgba(16,185,129,.32)',
+    icon: '📡',
+    metrics: ['50件5-10秒采集', 'SN覆盖率目标100%', '数据准确率≥99.5%'],
+    summary: '严格按钉钉 PRD 正文整理：森马 RFID 不是只做入库，而是围绕 balabala 西南仓一物一码全链路追溯，新增 RFID 设备数据采集通道，覆盖采购入、调拨入、销退入、2C 散单复核、2B 组包复核，并在出入库完成后通过 AP 网关将 SN 流水回告森马 SN 系统。',
+    sections: [
+      { title: '项目背景', icon: '👕', text: '<p>森马西南仓服务服饰行业 2B/2C 全渠道，balabala 品牌占比较高，在仓 SKU 约 40W+，月均出库订单 15W+。集团层面要试点 SN 全流程管控，在吊牌 RFID 芯片中存储 SKU 和 SN 信息，实现防伪防串货、渠道管控和品质溯源。</p><p>原流程依赖 RF 手持设备逐件扫描一维条码，单件约 3 秒，整箱 50-100 件完整采集要 3-5 分钟；出库复核逐件扫 SN 会直接拖慢整体出库效率。</p>' },
+      { title: '业务价值', icon: '⚡', text: '<ul><li>效率：RFID 批量读取替代逐件扫码，50 件采集从 3-5 分钟缩短到 5-10 秒，采集耗时目标降低 95%+。</li><li>成本：仓运营测算约 0.13 元/件成本节省，原专职 SN 采集可转为复核员兼顾。</li><li>追溯：出入库完成后自动回告 SN 流水，让集团侧数据落库，形成一物一码全链路可追踪。</li><li>准确：通过格式校验、SKU 匹配、数量校验、库内状态校验、去重和异常阻塞，目标数据准确率 ≥99.5%。</li></ul>' },
+      { title: '核心需求', icon: '🎯', text: '<ul><li>设备接入：WMS 前端对接智链通本地 HTTP API，支持 /api/start、/api/stop、/api/readtagsandsku。</li><li>入库采集：采购入、调拨入、销退入支持 RFID 批量读取，多 SKU 混读后按 SKU 自动聚合。</li><li>出库采集：2C 散单复核和 2B 组包复核支持 RFID 批量采集，不再逐件扫 SN。</li><li>多次累加：同一 SKU 多件商品可分批投放，多次读取结果自动累加去重，支持删除和重置。</li><li>流水回告：出入库完成后通过 taobao.qimen.order.sn.report 或商家接口协议回告森马 SN 系统。</li><li>灰度开关：按仓 + 货主维度控制 RFID_COLLECT_ENABLE，按 RFID_COLLECT_MODE 在方案 A 和方案 B 间切换。</li></ul>' },
+      { title: '方案设计', icon: '🧱', text: '<p>推荐方案 B：WMS 前端主动调用本地 HTTP API。进入 SN 采集状态时调用 /api/start 清空历史 EPC，操作员点击“读取 RFID”后调用 /api/readtagsandsku，入参 readTimes=1000、isDistinct=true，设备返回 epc、uniqueCode、rfidCode、sku、lastReadTime 等结构化数据，确认或离开页面时调用 /api/stop。</p><p>入库侧从“定位 SKU 后单 SKU 读取”升级为“定位入库单后批量投放多 SKU 商品”，系统按 SKU 聚合并对比计划数、已收数和差异数。出库侧覆盖散单复核和组包复核，读取后自动勾选匹配 SN、更新进度条，并在确认提交后落库。</p>' },
+      { title: '异常与风控', icon: '🛡️', text: '<ul><li>入库：SN 格式错误、计划外 SKU、重复入库、多读、解析失败、设备超时等场景按 SKU 维度阻塞；任一 SN 异常，则该 SKU 本次读取整批不写入。</li><li>出库：SN 非库内、SN 与订单 SKU 不匹配、超量复核、跨订单串读、设备超时等场景拒绝写入，避免错发和库存污染。</li><li>去重：设备层 isDistinct=true 加前端双重去重，重复扫码不重复录入。</li><li>降级：方案 B 设备 HTTP 服务异常时，可切换方案 A 模拟键盘输入；必要时关闭 RFID_COLLECT_ENABLE 回到 RF 扫码模式。</li></ul>' },
+      { title: '回告与灰度', icon: '🔁', text: '<p>SN 流水回告关注入库单和发货单两个方向：入库 sourceCode 固定 semir；出库 2C targetCode 固定 XFZ、targetName 为消费者，2B 反查 erpShopCode 和 customerName，查不到兜底 semir/森马。灰度分三阶段：先西南仓 + balabala 入库，第二阶段扩到入库 + 出库全场景，第三阶段再推广到其他仓和其他 RFID 货主。</p>' },
+      { title: '落地效果', icon: '📈', text: '<ul><li>入库：支持正向入库和销退入库批量 SN 采集，多 SKU 混读后自动聚合校验。</li><li>出库：支持 2C 散单复核和 2B 组包复核 RFID 采集，分批读取、累计采集、确认提交。</li><li>系统：WMS-IB、WMS-OB、通用校验服务、CNAP AP 网关共同形成出入库 SN 全链路。</li><li>经营：从“人工逐件扫码”升级为“设备批量读取 + 系统自动校验 + SN 自动回告”，支撑森马集团的一物一码追溯试点。</li></ul>' }
+    ]
+  }
+];
+
+/* ============ 4. 渲染函数 ============ */
 
 function renderSidebarNav() {
   const nav = document.getElementById('sb-nav');
   const items = [
-    { id: 'sec-pipeline', icon: '🗺️', label: '全流程总览', special: true },
-    ...STAGES.map(s => ({ id: `sec-${s.id}`, icon: s.icon, label: s.title, num: s.num, color: s.color })),
-    { id: 'sec-deploy', icon: '🚀', label: '发布上线', special: true, amber: true }
+    { id: 'home', icon: '⌂', label: '返回首页', special: true, action: 'backHome()' },
+    { id: 'sec-pipeline', icon: '🗺️', label: '方法论阐述', special: true },
+    { id: 'sec-cases', icon: '✨', label: '案例说明', special: true },
+    ...STAGES.map(s => ({ id: `sec-${s.id}`, icon: s.icon, label: s.title, num: s.num, color: s.color }))
   ];
 
-  nav.innerHTML = items.filter(item => item.id !== 'sec-deploy').map(item => {
+  nav.innerHTML = items.map(item => {
     const numHtml = item.num
       ? `<span class="nav-num">${item.num}</span>`
       : `<span class="nav-num" style="${item.amber ? 'background:rgba(245,158,11,.18);color:#f59e0b' : 'background:rgba(99,102,241,.15);color:#6366f1'}">${item.icon}</span>`;
-    return `<a class="nav-item" data-target="${item.id}" onclick="goTo('${item.id}')">${numHtml}<span>${item.label}</span></a>`;
+    return `<a class="nav-item" data-target="${item.id}" onclick="${item.action || `goTo('${item.id}')`}">${numHtml}<span>${item.label}</span></a>`;
   }).join('') + '<div class="nav-sep"></div>';
 }
 
@@ -490,6 +534,66 @@ function renderPipeline() {
     </div>
     ${i < STAGES.length - 1 ? '<div class="pipe-arrow">›</div>' : ''}
   `).join('');
+}
+
+function renderCaseStudies() {
+  const cards = document.getElementById('case-cards');
+  const detail = document.getElementById('case-detail');
+  if (!cards || !detail) return;
+
+  cards.innerHTML = CASE_STUDIES.map((c, i) => `
+    <article class="floating-case-card ${c.id}" data-case="${c.id}" onclick="if(this.dataset.skipClick!=='1')openCaseDetail('${c.id}')" style="--case-color:${c.color};--case-glow:${c.glow};--float-delay:${i * 1.7}s">
+      <div class="case-card-shine"></div>
+      <div class="case-card-top">
+        <div class="case-card-icon">${c.icon}</div>
+        <div>
+          <div class="case-card-tag">${c.tag}</div>
+          <h3>${c.name}</h3>
+          <p>${c.subtitle}</p>
+        </div>
+      </div>
+      <div class="case-card-summary">${c.summary}</div>
+      <div class="case-metrics">
+        ${c.metrics.map(m => `<span>${m}</span>`).join('')}
+      </div>
+      <button class="case-open-btn" onclick="event.stopPropagation();openCaseDetail('${c.id}')">查看项目说明 →</button>
+    </article>
+  `).join('');
+
+  detail.innerHTML = `<div class="case-empty">点击上方任一项目卡片，查看完整项目说明</div>`;
+  setupCaseDrag();
+}
+
+function openCaseDetail(caseId) {
+  const c = CASE_STUDIES.find(item => item.id === caseId);
+  const detail = document.getElementById('case-detail');
+  if (!c || !detail) return;
+
+  detail.innerHTML = `
+    <div class="case-detail-card" style="--case-color:${c.color};--case-glow:${c.glow}">
+      <div class="case-detail-head">
+        <div class="case-detail-icon">${c.icon}</div>
+        <div>
+          <div class="case-detail-tag">${c.tag}</div>
+          <h2>${c.name}</h2>
+          <p>${c.subtitle}</p>
+        </div>
+      </div>
+      <div class="case-detail-summary">${c.summary}</div>
+      <div class="case-detail-grid">
+        ${c.sections.map(s => `
+          <div class="case-info-block">
+            <div class="case-info-title"><span>${s.icon}</span>${s.title}</div>
+            <div class="case-info-text">${s.text}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+
+  document.querySelectorAll('.floating-case-card').forEach(card => {
+    card.classList.toggle('active', card.dataset.case === caseId);
+  });
+  detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function renderSections() {
@@ -589,8 +693,72 @@ function renderDeploySection() {
 
 /* ============ 4. 交互处理 ============ */
 
+function enterMethodology() {
+  document.getElementById('welcome')?.classList.add('hidden');
+  document.getElementById('back-home')?.classList.add('show');
+  setTimeout(() => goTo('sec-pipeline'), 80);
+}
+
+function enterCases() {
+  document.getElementById('welcome')?.classList.add('hidden');
+  document.getElementById('back-home')?.classList.add('show');
+  setTimeout(() => goTo('sec-cases'), 80);
+}
+
+function backHome() {
+  document.getElementById('welcome')?.classList.remove('hidden');
+  document.getElementById('back-home')?.classList.remove('show');
+  document.getElementById('sidebar')?.classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setupCaseDrag() {
+  const arena = document.getElementById('case-arena');
+  if (!arena) return;
+  document.querySelectorAll('.floating-case-card').forEach(card => {
+    let dragging = false;
+    let moved = false;
+    let startX = 0;
+    let startY = 0;
+    let originX = 0;
+    let originY = 0;
+
+    card.addEventListener('pointerdown', (event) => {
+      if (event.target.closest('.case-open-btn')) return;
+      dragging = true;
+      moved = false;
+      card.classList.add('dragging');
+      card.setPointerCapture(event.pointerId);
+      const rect = card.getBoundingClientRect();
+      const arenaRect = arena.getBoundingClientRect();
+      startX = event.clientX;
+      startY = event.clientY;
+      originX = rect.left - arenaRect.left;
+      originY = rect.top - arenaRect.top;
+    });
+
+    card.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+      const nextX = originX + event.clientX - startX;
+      const nextY = originY + event.clientY - startY;
+      if (Math.abs(event.clientX - startX) + Math.abs(event.clientY - startY) > 8) moved = true;
+      card.style.left = `${Math.max(10, Math.min(nextX, arena.clientWidth - card.offsetWidth - 10))}px`;
+      card.style.top = `${Math.max(10, Math.min(nextY, arena.clientHeight - card.offsetHeight - 10))}px`;
+      card.style.transform = 'none';
+    });
+
+    card.addEventListener('pointerup', () => {
+      if (moved) {
+        card.dataset.skipClick = '1';
+        setTimeout(() => delete card.dataset.skipClick, 80);
+      }
+      dragging = false;
+      card.classList.remove('dragging');
+    });
+  });
+}
+
 function toggleStep(card) {
-  card.classList.toggle('open');
 }
 
 function toggleCheck(stageId, idx) {
@@ -629,8 +797,8 @@ function setupBackTop() {
 }
 
 function setupWelcome() {
-  const overlay = document.getElementById('welcome');
-  document.getElementById('enter-btn').onclick = () => overlay.classList.add('hidden');
+  document.getElementById('enter-btn').onclick = enterMethodology;
+  document.getElementById('case-entry-btn').onclick = enterCases;
 }
 
 /* ============ 5. 初始化 ============ */
@@ -638,6 +806,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderSidebarNav();
   renderPipeline();
   renderSections();
+  renderCaseStudies();
   setupWelcome();
   setupScrollSpy();
   setupBackTop();
